@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as InvitationsPreviewRouteImport } from './routes/invitations/preview'
 import { Route as InviteTokenRouteImport } from './routes/invite/$token'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
@@ -45,6 +46,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiMcpRoute = ApiMcpRouteImport.update({
+  id: '/api/mcp',
+  path: '/api/mcp',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const InvitationsPreviewRoute = InvitationsPreviewRouteImport.update({
   id: '/invitations/preview',
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/api/mcp': typeof ApiMcpRoute
   '/invitations/preview': typeof InvitationsPreviewRoute
   '/invite/$token': typeof InviteTokenRoute
   '/dashboard/checkin': typeof AuthenticatedDashboardCheckinRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/invitations/preview': typeof InvitationsPreviewRoute
   '/invite/$token': typeof InviteTokenRoute
   '/dashboard/checkin': typeof AuthenticatedDashboardCheckinRoute
@@ -163,6 +171,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/api/mcp': typeof ApiMcpRoute
   '/invitations/preview': typeof InvitationsPreviewRoute
   '/invite/$token': typeof InviteTokenRoute
   '/_authenticated/dashboard/checkin': typeof AuthenticatedDashboardCheckinRoute
@@ -183,6 +192,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/dashboard'
+    | '/api/mcp'
     | '/invitations/preview'
     | '/invite/$token'
     | '/dashboard/checkin'
@@ -200,6 +210,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/api/mcp'
     | '/invitations/preview'
     | '/invite/$token'
     | '/dashboard/checkin'
@@ -219,6 +230,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/dashboard'
+    | '/api/mcp'
     | '/invitations/preview'
     | '/invite/$token'
     | '/_authenticated/dashboard/checkin'
@@ -238,6 +250,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiMcpRoute: typeof ApiMcpRoute
   InvitationsPreviewRoute: typeof InvitationsPreviewRoute
   InviteTokenRoute: typeof InviteTokenRoute
   ApiPublicPhotosSplatRoute: typeof ApiPublicPhotosSplatRoute
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/mcp': {
+      id: '/api/mcp'
+      path: '/api/mcp'
+      fullPath: '/api/mcp'
+      preLoaderRoute: typeof ApiMcpRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/invitations/preview': {
       id: '/invitations/preview'
@@ -416,6 +436,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiMcpRoute: ApiMcpRoute,
   InvitationsPreviewRoute: InvitationsPreviewRoute,
   InviteTokenRoute: InviteTokenRoute,
   ApiPublicPhotosSplatRoute: ApiPublicPhotosSplatRoute,
