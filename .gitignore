@@ -11,10 +11,16 @@ node_modules
 dist
 dist-ssr
 .output
+.vercel
 .vinxi
 .tanstack/**
 .nitro
 *.local
+
+# Variables d'environnement locales (secrets, jamais versionnées)
+.env
+.env.*
+!.env.example
 
 # Wrangler / Cloudflare
 .wrangler/

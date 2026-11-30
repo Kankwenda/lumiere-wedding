@@ -7,6 +7,11 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Déploiement Vercel : le preset nitro « vercel » remplace la cible
+  // Cloudflare par défaut. Dans un build Lovable, LOVABLE_NITRO_PRESET
+  // (Cloudflare) reste prioritaire, donc ce réglage ne casse pas Lovable.
+  // NITRO_PRESET=vercel en variable d'environnement aurait le même effet.
+  nitro: { preset: "vercel" },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
